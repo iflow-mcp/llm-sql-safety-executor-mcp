@@ -1,0 +1,38 @@
+[project]
+name = "iflow-mcp_firstmeridian-llm-sql-safety-executor-mcp"
+version = "2.2.0"
+description = "A secure database access gateway for AI Agents - Empowering LLMs with database access capabilities via MCP protocol"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlparse>=0.5.0",
+    "python-dotenv>=1.0.0",
+    "SQLAlchemy>=2.0.0",
+    "PyMySQL>=1.1.0",
+    "fastmcp>=0.1.0",
+]
+
+[project.scripts]
+llm-sql-safety-executor = "start_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.hatch.build]
+include = [
+    "*.py",
+    "*.toml",
+    "*.txt",
+    "*.md",
+    "sample_data/*",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
